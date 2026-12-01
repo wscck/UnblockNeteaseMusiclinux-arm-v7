@@ -1,10 +1,13 @@
-FROM node:lts-alpine
+FROM node:22-bookworm-slim
 
-RUN set -ex && mkdir /app
-RUN apk add --no-cache python3 youtube-dl \
+RUN set -ex \
+    && mkdir /app \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends python3 youtube-dl wget ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
     && wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /usr/local/bin/yt-dlp \
     && chmod a+rx /usr/local/bin/yt-dlp \
-    && printf '--cache-dir /var/cache/yt-dlp\n--js-runtimes node:/usr/local/bin/node\n' | tee /etc/yt-dlp.conf
+    && printf '%s\n' '--cache-dir /var/cache/yt-dlp' '--js-runtimes node:/usr/local/bin/node' > /etc/yt-dlp.conf
 
 COPY ./precompiled/* /app/
 COPY ./*.crt /app/
