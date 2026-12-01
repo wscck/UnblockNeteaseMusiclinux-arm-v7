@@ -1,4 +1,5 @@
 FROM node:22-bookworm-slim
+# Keep ARMv7 support: node:lts-alpine no longer publishes a linux/arm/v7 manifest.
 
 RUN set -ex \
     && mkdir /app \
