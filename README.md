@@ -8,6 +8,82 @@
 
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FUnblockNeteaseMusic%2Fserver.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FUnblockNeteaseMusic%2Fserver?ref=badge_shield)
 
+# UnblockNeteaseMusic Enhanced v0.29.0 — ARMv7
+
+为 Linux ARMv7（32 位 ARM）设备构建的 Docker 版本，基于 [UnblockNeteaseMusic/server](https://github.com/UnblockNeteaseMusic/server) Enhanced 分支。
+
+本版本适用于 OneCloud 等 ARMv7 设备，可通过 Docker 部署网易云音乐解灰服务，为网易云音乐客户端提供歌曲链接替换和网络代理功能。
+
+## 主要功能
+
+- **解锁灰色歌曲**：通过多个第三方音乐平台音源匹配并替换无法播放的歌曲链接。
+- **多音源支持**：支持酷狗、波点、咪咕、QQ 音乐、酷我、Bilibili、YouTube 等音源，具体可用性取决于对应平台的限制及配置。
+- **海外访问支持**：支持通过 `X-Real-IP` 等方式处理网易云音乐海外访问限制。
+- **HTTP / HTTPS 代理**：支持完整流量代理，可作为系统代理使用。
+- **PAC 自动代理**：提供 `proxy.pac`，可以让客户端自动选择代理流量。
+- **自定义配置**：支持上游代理、音源优先级、音质选择及其他环境变量。
+
+## 本次 ARMv7 构建
+
+- 项目版本：0.29.0
+- 目标架构：Linux ARMv7 / 32-bit ARM
+- 基础环境：Node.js 22 Bookworm Slim
+- 部署方式：Docker
+- 容器内部端口：8080（HTTP）、8081（HTTPS）
+- 已在 ARMv7 OneCloud 设备完成部署和运行测试。
+
+## 下载
+
+文件：`unblock-netease-music-0.29.0-armv7.tar`
+
+这是 Docker 镜像归档文件，并非可直接双击运行的安装包。
+
+## 安装与运行
+
+导入镜像：
+
+```bash
+docker load -i unblock-netease-music-0.29.0-armv7.tar
+```
+
+给镜像添加标签：
+
+```bash
+docker tag <IMAGE_ID> unblock-netease-music:0.29.0-armv7
+```
+
+启动容器：
+
+```bash
+docker run -d \
+  --name unblock-netease-music \
+  --restart unless-stopped \
+  -p 9999:8080 \
+  unblock-netease-music:0.29.0-armv7
+```
+
+## 客户端配置
+
+假设服务器局域网 IP 为 `192.168.1.2`，端口为 `9999`：
+
+- HTTP 代理：`192.168.1.2:9999`
+- PAC 地址：`http://192.168.1.2:9999/proxy.pac`
+
+Android 客户端可在 Wi-Fi 网络设置中配置 HTTP 代理，也可以使用支持 PAC 的代理工具。
+
+## 注意事项
+
+- 本版本针对 ARMv7 32 位 Linux 架构构建，不适用于 ARM64、x86 或其他架构。
+- 本版本使用 Docker 镜像部署，需要设备预先安装 Docker。
+- 不建议将未经身份验证或未启用严格模式的代理服务直接暴露到公网。
+- 音源可用性受第三方平台接口、地区限制及版权策略影响。
+
+## 致谢
+
+感谢 [UnblockNeteaseMusic/server](https://github.com/UnblockNeteaseMusic/server) 项目及所有相关贡献者。
+
+本仓库提供 ARMv7 适配构建，原项目的功能、代码及许可信息以原仓库为准。
+# 下方是原版说明
 ## 特性
 
 - 支援多个音源，替换变灰歌曲链接
