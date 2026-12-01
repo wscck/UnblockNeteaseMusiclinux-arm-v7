@@ -5,6 +5,7 @@ on:
   push:
     branches: [enhanced]
     paths:
+      - "Dockerfile"
       - ".github/workflows/build-armv7.yml"
 
 permissions:
