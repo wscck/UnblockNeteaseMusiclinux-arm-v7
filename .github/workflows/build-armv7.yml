@@ -2,6 +2,10 @@ name: Build ARMv7 Docker image
 
 on:
   workflow_dispatch:
+  push:
+    branches: [enhanced]
+    paths:
+      - ".github/workflows/build-armv7.yml"
 
 permissions:
   contents: read
